@@ -105,4 +105,4 @@ Some of these items are arbitrary, but a decision must be made for consistency.
 - Use the word registry instead of repository
 - Use the word tag instead of version
 
-The idea behind these choices is to bind to the nomenclature of a Docker registry over other nomenclatures.  We hope this makes the software easier to use.
+The idea behind these choices is to bind to the nomenclature of a Docker registry over other nomenclatures.  We hope this makes the software easier to use.  These items are up for discussion, but we should have only one word for each idea.
