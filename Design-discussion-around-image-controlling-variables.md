@@ -2,11 +2,15 @@
 
 Originally I thought I would just put the images into a variable, similar to in (agent-daemonset.yaml)
 
+```helm
 spec.template.spec.containers[@name="{{.Release.name}}"].image = "ghcr.io/spiffe/spire-agent:1.8.0"
+```
 
 but that would duplicate the .Chart.appVersion as the default, so we would need
 
+```helm
 spec.template.spec.containers[@name="{{.Release.name}}"].image = {{ printf "%s:%s" "ghcr.io/spiffe/spire-agent" .Chart.appVersion }}
+```
 
 Clearly tying .Chart.appVersion to the image version is more valuable than having a single simple setting.  Note that this opens the door for also separating the repository from the image
 
@@ -88,4 +92,6 @@ Therefore the agent.image.pullPolicy should have the following precedence
 
 The names above have a decided pattern.  The .image space configures defaults for all images, but lacks any settings that have no single default for all images.  The .(item).image space contains the same keys as the .image space, and additional keys for items that contain no single default under the .image space.
 
+# Unexplored questions
 
+- How will we handle image pull secrets?  I am thinking that we need a secrets file, but that the settings should be encouraged to be passed on the command line (in the documentation).  The secrets file likely should be tied to repository value.
