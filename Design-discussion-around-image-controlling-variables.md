@@ -12,15 +12,15 @@ but that would duplicate the .Chart.appVersion as the default, so we would need
 spec.template.spec.containers[@name="{{.Release.name}}"].image = {{ printf "%s:%s" "ghcr.io/spiffe/spire-agent" .Chart.appVersion }}
 ```
 
-Clearly tying .Chart.appVersion to the image tag is more valuable than having a single simple setting.  Note that this opens the door for also separating the repository from the image
+Clearly tying .Chart.appVersion to the image tag is more valuable than having a single simple setting.  Note that this opens the door for also separating the registry from the image
 
 ```helm
-spec.template.spec.containser[@name="{{.Release.name}}"].image = {{ printf "%s/%s:%s" .image.repository "spiffe/spire-agent" .Chart.appVersion }}
+spec.template.spec.containser[@name="{{.Release.name}}"].image = {{ printf "%s/%s:%s" .image.registry "spiffe/spire-agent" .Chart.appVersion }}
 ```
 
 This means that for consistency, we probably should also put the image name into a variable.  This leaves
 
-- image.repository (defaults to ghcr.io)
+- image.registry (defaults to ghcr.io)
 - image.name (defaults based on server / agent / etc.)
 - image.version (defaults to .Chart.version)
 
@@ -31,20 +31,20 @@ Note that image.name is not going to be the same for all images, so we need
 
 And overrides for the defaults specific to the agent settings and server settings
 
-- agent.image.repository
+- agent.image.registry
 - agent.image.tag
-- server.image.repository
+- server.image.registry
 - server.image.tag
 
-Finally, repositories have optional non-default port numbers.
+Finally, registries have optional non-default port numbers.
 
-- image.repositoryPort
-- agent.image.repostioryPort
+- image.registryPort
+- agent.image.registryPort
 
 leaving
 
-- image.repository (defaults to ghcr.io)
-- image.repoistoryPort (defaults to nothing)
+- image.registry (defaults to ghcr.io)
+- image.registryPort (defaults to nothing)
 - image.name (defaults based on server / agent / etc.)
 - image.tag (defaults to .Chart.version)
 
@@ -63,8 +63,8 @@ and
 
 Based on precedence, the values will bind to more specific settings over less specific settings or defaults.  The ordering is (for the agent)
 
-- agent.image.repository (then) .image.repository (then) "ghcr.io"
-- agent.image.repositoryPort (then) .image.repositoryPort (then) nothing
+- agent.image.registry (then) .image.registry (then) "ghcr.io"
+- agent.image.registryPort (then) .image.registryPort (then) nothing
 - agent.image.name (then) "spire/spire-agent"
 - agent.image.tag (then) .image.tag (then) .Chart.appVersion
 
@@ -97,3 +97,12 @@ The names above have a decided pattern.  The .image space configures defaults fo
 # Unexplored questions
 
 - How will we handle image pull secrets?  I am thinking that we need a secrets file, but that the settings should be encouraged to be passed on the command line (in the documentation).  The secrets file likely should be tied to repository value.
+
+# Guidelines
+
+Some of these items are arbitrary, but a decision must be made for consistency.
+
+- Use the word registry instead of repository
+- Use the word tag instead of version
+
+The idea behind these choices is to bind to the nomenclature of a Docker registry over other nomenclatures.  We hope this makes the software easier to use.
