@@ -22,7 +22,7 @@ This means that for consistency, we probably should also put the image name into
 
 - image.registry (defaults to ghcr.io)
 - image.name (defaults based on server / agent / etc.)
-- image.version (defaults to .Chart.version)
+- image.tag (defaults to .Chart.appVersion)
 
 Note that image.name is not going to be the same for all images, so we need
 
@@ -46,7 +46,7 @@ leaving
 - image.registry (defaults to ghcr.io)
 - image.registryPort (defaults to nothing)
 - image.name (defaults based on server / agent / etc.)
-- image.tag (defaults to .Chart.version)
+- image.tag (defaults to .Chart.appVersion)
 
 and 
 
