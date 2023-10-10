@@ -14,7 +14,9 @@ spec.template.spec.containers[@name="{{.Release.name}}"].image = {{ printf "%s:%
 
 Clearly tying .Chart.appVersion to the image version is more valuable than having a single simple setting.  Note that this opens the door for also separating the repository from the image
 
+```helm
 spec.template.spec.containser[@name="{{.Release.name}}"].image = {{ printf "%s/%s:%s" .image.repository "spiffe/spire-agent" .Chart.appVersion }}
+```
 
 This means that for consistency, we probably should also put the image name into a variable.  This leaves
 
