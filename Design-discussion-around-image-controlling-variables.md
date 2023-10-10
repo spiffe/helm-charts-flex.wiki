@@ -12,7 +12,7 @@ but that would duplicate the .Chart.appVersion as the default, so we would need
 spec.template.spec.containers[@name="{{.Release.name}}"].image = {{ printf "%s:%s" "ghcr.io/spiffe/spire-agent" .Chart.appVersion }}
 ```
 
-Clearly tying .Chart.appVersion to the image version is more valuable than having a single simple setting.  Note that this opens the door for also separating the repository from the image
+Clearly tying .Chart.appVersion to the image tag is more valuable than having a single simple setting.  Note that this opens the door for also separating the repository from the image
 
 ```helm
 spec.template.spec.containser[@name="{{.Release.name}}"].image = {{ printf "%s/%s:%s" .image.repository "spiffe/spire-agent" .Chart.appVersion }}
@@ -32,9 +32,9 @@ Note that image.name is not going to be the same for all images, so we need
 And overrides for the defaults specific to the agent settings and server settings
 
 - agent.image.repository
-- agent.image.version
+- agent.image.tag
 - server.image.repository
-- server.image.version
+- server.image.tag
 
 Finally, repositories have optional non-default port numbers.
 
@@ -66,7 +66,7 @@ Based on precedence, the values will bind to more specific settings over less sp
 - agent.image.repository (then) .image.repository (then) "ghcr.io"
 - agent.image.repositoryPort (then) .image.repositoryPort (then) nothing
 - agent.image.name (then) "spire/spire-agent"
-- agent.image.tag (then) .image.version (then) .Chart.appVersion
+- agent.image.tag (then) .image.tag (then) .Chart.appVersion
 
 Similar precedence should exist for server and / or other components that require images.
 
